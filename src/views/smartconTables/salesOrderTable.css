@@ -1,0 +1,32 @@
+.sales-order-table {
+  font-size: 12px;   /* Reduce font size */
+}
+
+
+.sales-order-table input,
+.sales-order-table select,
+.sales-order-table button {
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+.sales-order-table table.dataTable thead th.no-sort::before,
+.sales-order-table table.dataTable thead th.no-sort::after {
+  display: none !important;
+}
+
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting_asc,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting_desc {
+  cursor: default !important;
+}
+
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting::before,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting::after,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting_asc::before,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting_asc::after,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting_desc::before,
+.sales-order-table table.dataTable thead > tr > th.no-sort.sorting_desc::after {
+  display: none !important;
+}
+

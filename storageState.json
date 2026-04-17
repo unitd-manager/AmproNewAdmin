@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:5173",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "123"
+        },
+        {
+          "name": "user",
+          "value": "{\"id\":30,\"first_name\":\"Client\",\"email\":\"testing@gmail.com\",\"user_group_id\":16}"
+        }
+      ]
+    }
+  ]
+}

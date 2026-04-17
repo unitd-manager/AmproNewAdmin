@@ -1,0 +1,292 @@
+.pageWrapper {
+  min-height: 100vh;
+  &.hide-sidebar-space {
+    .contentArea {
+      margin-left: 0;
+    }
+  }
+}
+.contentArea {
+  flex-grow: 1;
+}
+.boxContainer {
+  max-width: 1600px;
+}
+.card {
+  margin-bottom: 30px;
+  box-shadow: $box-shadow;
+}
+.dropdown-menu {
+  box-shadow: $box-shadow;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.circle-box {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 100%;
+  &.lg-box {
+    width: 60px;
+    height: 60px;
+    font-size: 21px;
+    line-height: 60px;
+  }
+  &.md-box {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    line-height: 50px;
+  }
+}
+.button-group .btn {
+  margin: 3px;
+}
+.btn-white {
+  border: 1px solid $border-color;
+}
+.simplebar-scrollbar:before {
+  background: #a0a0a0;
+}
+.apexcharts-toolbar {
+  z-index: 0 !important;
+}
+.leftRightBox {
+  overflow: hidden;
+}
+
+.op-3 {
+  opacity: 0.3;
+}
+
+/*************Left right two column ***************/
+.leftPart {
+  width: 300px;
+  min-height: calc(100vh - 200px);
+  position: relative;
+  transition: 0.1s ease-in;
+  .openCloseBtn {
+    position: absolute;
+    right: -42px;
+    top: 13px;
+  }
+}
+.threeColumn {
+  .leftPart {
+    width: 250px;
+  }
+}
+.rightPart {
+  flex-grow: 1;
+  min-height: calc(100vh - 200px);
+  transition: 0.1s ease-in;
+}
+.closeRbtn {
+  right: 15px;
+  top: 15px;
+  z-index: 2;
+}
+.contentOverlay {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  top: 0;
+  left: 0;
+}
+@include media-breakpoint-down(lg) {
+  .leftPart {
+    position: absolute;
+    left: -300px;
+    z-index: 1;
+    box-shadow: $box-shadow;
+    &.showLeftPart {
+      left: 0;
+    }
+  }
+  .threeColumn {
+    .rightPart {
+      position: absolute;
+      right: -100%;
+      top: 0;
+      width: 100%;
+      z-index: 1;
+
+      &.showRightPart {
+        right: 0;
+      }
+    }
+  }
+}
+@include media-breakpoint-down(xl) {
+  .threeColumn {
+    .leftPart {
+      left: -250px;
+      position: absolute;
+      z-index: 1;
+      box-shadow: $box-shadow;
+      &.showLeftPart {
+        left: 0;
+      }
+    }
+  }
+}
+@include media-breakpoint-up(xl) {
+  .threeColumn {
+    .leftPart {
+      width: 250px;
+    }
+  }
+}
+@include media-breakpoint-up(lg) {
+  .middlePart {
+    width: 300px;
+    border-right: 1px solid $border-color;
+    min-height: calc(100vh - 200px);
+    position: relative;
+    transition: 0.1s ease-in;
+  }
+}
+
+.loginBox {
+  height: 100vh;
+  background: radial-gradient(circle at 15% 85%, rgba(42, 123, 228, 0.2) 0, rgba(42, 123, 228, 0) 35%),
+    radial-gradient(circle at 90% 10%, rgba(88, 189, 218, 0.25) 0, rgba(88, 189, 218, 0) 32%),
+    linear-gradient(145deg, #e8eef6 0%, #dbe4ef 50%, #e4ebf3 100%);
+  position: relative;
+  overflow: hidden;
+
+  .loginContainer {
+    max-width: 390px;
+  }
+
+  .loginCard {
+    border: 0;
+    border-radius: 18px;
+    background: rgba(233, 240, 248, 0.88);
+    backdrop-filter: blur(2px);
+    box-shadow: 18px 18px 34px rgba(130, 146, 167, 0.42), -12px -12px 24px rgba(255, 255, 255, 0.75),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.7), inset -1px -1px 0 rgba(160, 173, 191, 0.28);
+  }
+
+  .loginFormLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2c3a4d;
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+
+  .loginInput {
+    border: 1px solid #c7d3e1;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #eff4fa, #dce5ef);
+    color: #223146;
+    box-shadow: inset 3px 3px 6px rgba(170, 183, 199, 0.55), inset -3px -3px 6px rgba(255, 255, 255, 0.82);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+
+    &:focus {
+      background: #f4f8fd;
+      border-color: #4f8fd7;
+      box-shadow: 0 0 0 0.12rem rgba(79, 143, 215, 0.25), inset 2px 2px 5px rgba(172, 183, 198, 0.45),
+        inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+    }
+  }
+
+  .passwordFieldWrap {
+    position: relative;
+
+    .passwordInput {
+      padding-right: 44px;
+    }
+
+    .passwordToggleBtn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #49627f;
+      padding: 6px;
+      line-height: 0;
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+
+      &:hover {
+        color: #245f9c;
+        background: rgba(79, 143, 215, 0.12);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #4f8fd7;
+        outline-offset: 1px;
+      }
+    }
+  }
+
+  .loginCheckWrap {
+    color: #314861;
+  }
+
+  .loginSubmitBtn {
+    min-width: 108px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    background: linear-gradient(145deg, #3287ea, #296dcf);
+    box-shadow: 0 8px 14px rgba(38, 95, 172, 0.35), inset 1px 1px 0 rgba(255, 255, 255, 0.38);
+
+    &:hover,
+    &:focus {
+      background: linear-gradient(145deg, #2b7fe1, #225fbc);
+      box-shadow: 0 10px 16px rgba(38, 95, 172, 0.4), inset 1px 1px 0 rgba(255, 255, 255, 0.4);
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .loginBox {
+    .loginContainer {
+      max-width: 100%;
+      padding: 0 14px;
+    }
+
+    .loginCard {
+      border-radius: 14px;
+    }
+  }
+}
+
+.table > :not(:first-child) {
+  border-width: 0;
+}
+
+.text-dark-white {
+  color: #fff !important;
+}
+
+// for editor
+.rdw-embedded-modal {
+  left: unset !important;
+  right: 5px !important;
+  height: auto !important;
+}
+
+.rdw-embedded-modal-header-option {
+  width: 100% !important;
+}
+
+
+.pt-xs-25{
+  @media (max-width:560px){
+    
+       padding-top: 5rem;
+       display: block;
+    
+  }
+}
+

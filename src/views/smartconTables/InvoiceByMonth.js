@@ -1,0 +1,177 @@
+import React, { useEffect, useState } from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { ToastContainer } from 'react-toastify';
+import { Button, Card, CardBody, Col, FormGroup, Input, Label, Row, Table } from 'reactstrap';
+import ReactPaginate from 'react-paginate';
+import api from '../../constants/api';
+import message from '../../components/Message';
+import BreadCrumbs from '../../layouts/breadcrumbs/BreadCrumbs';
+import ExportReport from '../../components/Report/ExportReport';
+
+const InvoiceByMonth = () => {
+  const [invoiceReport, setInvoiceReport] = useState([]);
+  const [userSearchData, setUserSearchData] = useState([]);
+  const [companyName, setCompanyName] = useState('');
+  const [company, setCompany] = useState([]);
+  const [page, setPage] = useState(0);
+
+  console.log('invoiceReport', invoiceReport)
+
+  const employeesPerPage = 20;
+  const numberOfEmployeesVisited = page * employeesPerPage;
+
+  const displayEmployees = userSearchData.slice(
+    numberOfEmployeesVisited,
+    numberOfEmployeesVisited + employeesPerPage
+  );
+  const totalPages = Math.ceil(userSearchData.length / employeesPerPage);
+
+  const changePage = ({ selected }) => {
+    setPage(selected);
+  };
+
+  const getCompany = () => {
+    api.get('/reports/getCompany').then((res) => {
+      setCompany(res.data.data);
+    });
+  };
+
+  const getProject = (companyId = '') => {
+    const url = companyId
+      ? `/reports/getInvoiceByMonthReport?company_id=${companyId}`
+      : '/reports/getInvoiceByMonthReport';
+
+    api
+      .get(url)
+      .then((res) => {
+        const sortedData = res.data.data.sort(
+          (a, b) => new Date(b.invoice_month) - new Date(a.invoice_month)
+        );
+        setInvoiceReport(sortedData);
+        setUserSearchData(sortedData);
+      })
+      .catch(() => {
+        message('Invoice data not found', 'info');
+      });
+  };
+
+  const handleSearch = () => {
+    getProject(companyName);
+  };
+
+  const getCompanyName = (id) => {
+    const found = company.find((c) => String(c.company_id) === String(id));
+    return found ? found.company_name : id;
+  };
+
+  const columns = [
+    { name: 'SN', selector: 's_no' },
+    { name: 'Company', selector: 'company_id' },
+    { name: 'Month', selector: 'invoice_month' },
+    { name: 'Amount', selector: 'invoice_amount_monthly' },
+  ];
+
+  const getTotalAmount = () => {
+  return userSearchData.reduce((sum, item) => {
+    return sum + Number(item.invoice_amount_monthly || item.invoice_amount_yearly || 0);
+  }, 0);
+};
+
+  useEffect(() => {
+    getCompany();
+    getProject();
+  }, []);
+
+  return (
+    <>
+      <BreadCrumbs />
+      <ToastContainer />
+      <Card>
+        <CardBody>
+          <Row>
+            <Col>
+              {/* Optional: Export report */}
+              {/* <ExportReport columns={columns} data={userSearchData} /> */}
+            </Col>
+            <Col>
+              <FormGroup>
+                <Label>Select Company</Label>
+                <Input
+                  type="select"
+                  name="company_id"
+                  onChange={(e) => setCompanyName(e.target.value)}
+                >
+                  <option value="">Please Select</option>
+                  {company.map((ele) => (
+                    <option key={ele.company_id} value={ele.company_id}>
+                      {ele.company_name}
+                    </option>
+                  ))}
+                </Input>
+              </FormGroup>
+            </Col>
+            <Col md="1">
+              <Button color="primary" className="shadow-none" onClick={handleSearch}>
+                Go
+              </Button>
+            </Col>
+          </Row>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardBody>
+          <Row>
+            <Col>
+              <ExportReport columns={columns} data={userSearchData} />
+            </Col>
+          </Row>
+        </CardBody>
+        <CardBody>
+          <Table striped bordered hover>
+            <thead>
+              <tr>
+                {columns.map((cell) => (
+                  <th key={cell.name}>{cell.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+  {displayEmployees &&
+    displayEmployees.map((element, index) => (
+      <tr key={`${element.invoice_month || element.invoice_year}-${element.company_id}`}>
+        <td>{index + 1 + numberOfEmployeesVisited}</td>
+         <td>{getCompanyName(element.company_id)}</td>
+        <td>{element.invoice_month || element.invoice_year}</td>
+        <td>{Number(element.invoice_amount_monthly || element.invoice_amount_yearly).toLocaleString('en-IN')}</td>
+      </tr>
+    ))}
+
+  {/* Total Row */}
+  <tr style={{ fontWeight: 'bold', backgroundColor: '#f0f0f0' }}>
+    <td></td>
+    <td></td>
+    <td>Total</td>
+    <td className="fw-bold">{getTotalAmount().toLocaleString('en-IN')}</td>
+   
+  </tr>
+</tbody>
+          </Table>
+          <ReactPaginate
+            previousLabel="Previous"
+            nextLabel="Next"
+            pageCount={totalPages}
+            onPageChange={changePage}
+            containerClassName="navigationButtons"
+            previousLinkClassName="previousButton"
+            nextLinkClassName="nextButton"
+            disabledClassName="navigationDisabled"
+            activeClassName="navigationActive"
+          />
+        </CardBody>
+      </Card>
+    </>
+  );
+};
+
+export default InvoiceByMonth;
